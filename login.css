@@ -23,11 +23,16 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 In
 #message:empty { display: none; }
 #message.fine { color: var(--ink); }
 /* Frame shown while the dashboard loads: same layout as the real one. */
-#frame { min-height: 100vh; padding: 24px 28px 24px 268px; background: linear-gradient(var(--side), var(--side)) 0 0 / 240px 100% no-repeat; }
-#frame > div { max-width: 1280px; margin: 0 auto; display: grid; gap: 16px; }
+#frame { position: relative; min-height: 100vh; padding: 24px 28px 24px 268px; background: linear-gradient(var(--side), var(--side)) 0 0 / 240px 100% no-repeat; }
+.sk-page { max-width: 1280px; margin: 0 auto; display: grid; gap: 16px; }
+.sk-side { position: absolute; inset: 0 auto 0 0; width: 240px; height: 100vh; height: 100dvh; padding: 14px 20px 10px; display: flex; flex-direction: column; }
+.sk-side > * { flex: none; border-radius: 6px; background: #2b2b2e; animation: pulse 1.4s ease-in-out infinite; }
+.sk-side b { width: 132px; height: 38px; margin: 6px 0 12px; border-radius: 8px; }
+.sk-side i { position: relative; height: 12px; margin: 11.5px 0 11.5px 28px; } .sk-side em { display: block; position: absolute; left: -28px; top: -3px; width: 18px; height: 18px; border-radius: 5px; background: inherit; }
+.sk-side u { width: 84px; height: 9px; margin: 21px 0 10px; opacity: .7; } .sk-side s { flex: 1; background: none; }
 .sk { border-radius: 12px; background: #e6e5e3; animation: pulse 1.4s ease-in-out infinite; }
 .sk.bar { height: 36px; max-width: 420px; } .sk.card { height: 108px; } .sk.chart { height: 340px; } .sk.line { height: 220px; }
 .sk-row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 @keyframes pulse { 50% { opacity: .5; } }
-@media (max-width: 860px) { #frame { padding: 72px 16px 16px; background-size: 100% 56px; } .sk-row { grid-template-columns: 1fr 1fr; gap: 10px; } }
-@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+@media (max-width: 860px) { #frame { padding: 72px 16px 16px; background-size: 100% 56px; } .sk-side { inset: 0 0 auto; width: auto; height: 56px; padding: 0 16px; flex-direction: row; align-items: center; } .sk-side > :not(b, b + i) { display: none; } .sk-side b { order: 2; width: 104px; height: 28px; margin: 0; } .sk-side b + i { width: 0 !important; margin: 0 6px 0 28px; } .sk-row { grid-template-columns: 1fr 1fr; gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .sk, .sk-side > * { animation: none; } }
