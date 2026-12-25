@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://dadmucolstbfrjqeekbj.supabase.co; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Sign in</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<main id="login" hidden>
+  <form id="form">
+    <h1>Sign in</h1>
+    <label>Email <input id="email" type="email" autocomplete="username" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <p id="message" role="alert"></p>
+    <button id="submit">Sign in</button>
+  </form>
+</main>
+<div id="frame" aria-busy="true" aria-label="Loading" hidden><div>
+  <div class="sk bar"></div>
+  <div class="sk-row"><div class="sk card"></div><div class="sk card"></div><div class="sk card"></div><div class="sk card"></div></div>
+  <div class="sk chart"></div>
+  <div class="sk chart"></div>
+</div></div>
+<div id="app" hidden></div>
+<script src="supabase.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

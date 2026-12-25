@@ -1,0 +1,3 @@
+inter.woff2, inter-rupee.woff2: Inter, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter), SIL Open Font License 1.1 (http://scripts.sil.org/OFL).
+india.json: from the India map by MapSVG (https://mapsvg.com/maps/india) via @svg-maps/india, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Outlines simplified.
+supabase.js: supabase-js, MIT licence (https://github.com/supabase/supabase-js).
