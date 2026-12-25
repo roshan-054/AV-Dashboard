@@ -13,11 +13,16 @@
 <body>
 <main id="login" hidden>
   <form id="form">
-    <h1>Sign in</h1>
-    <label>Email <input id="email" type="email" autocomplete="username" required></label>
-    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <h1 id="title">Sign in</h1>
+    <p id="hint"></p>
+    <label id="email-row">Email <input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required></label>
+    <div id="password-row">
+      <label for="password" id="password-label">Password</label>
+      <div class="pw"><input id="password" type="password" autocomplete="current-password" autocapitalize="none" required><button type="button" id="peek" aria-label="Show password" aria-pressed="false">Show</button></div>
+    </div>
     <p id="message" role="alert"></p>
     <button id="submit">Sign in</button>
+    <button type="button" id="switch">Forgot password?</button>
   </form>
 </main>
 <div id="frame" aria-busy="true" aria-label="Loading" hidden><div>
