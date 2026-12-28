@@ -56,7 +56,7 @@ async function open(session) {
   }
   if (!res.ok) {
     if (res.status === 401 || res.status === 403) await sb.auth.signOut({ scope: "local" });
-    return show("login", res.status === 403 ? "This account doesn't have access. Ask an owner."
+    return show("login", res.status === 403 ? "This account doesn't have access. Ask an admin."
       : res.status === 401 ? "Please sign in again." : "The dashboard couldn't load. Please try again.");
   }
   const url = URL.createObjectURL(new Blob([await res.text()], { type: "text/javascript" }));
