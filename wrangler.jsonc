@@ -1,6 +1,6 @@
 {
 	// Cloudflare serves this folder as plain files; there is no server code.
-	"name": "paraayan-dashboard",
+	"name": "av-dashboard",
 	"compatibility_date": "2026-12-01",
 	"workers_dev": true,
 	"preview_urls": false,
