@@ -46,26 +46,35 @@ function peek(on) {
 $("peek").addEventListener("click", () => peek($("password").type === "password"));
 $("switch").addEventListener("click", () => { setMode(mode === "signin" ? "forgot" : "signin"); $("email").focus(); });
 
-async function open(session) {
+// The dashboard's code stays in this browser until the person signs out, so it is only downloaded again after a change.
+const KEPT = ["av-version", "av-app"];
+const kept = () => { try { const [version, source] = KEPT.map((k) => localStorage.getItem(k)); return version && source ? { version, source } : null; } catch { return null; } };
+const keep = (...values) => { try { KEPT.forEach((k, i) => (values[i] ? localStorage.setItem(k, values[i]) : localStorage.removeItem(k))); } catch { try { localStorage.removeItem(KEPT[0]); } catch {} } };
+async function load(source) {
+  const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
+  try { return (await import(url)).default; } finally { URL.revokeObjectURL(url); }
+}
+
+async function open() {
   show("frame");
-  let res;
-  try {
-    res = await fetch(`${API}/functions/v1/app`, { headers: { authorization: `Bearer ${session.access_token}` } });
-  } catch {
-    return show("login", "Can't reach the server. Check your connection and try again.");
+  const mine = kept(), early = mine && load(mine.source).catch(() => null);
+  const { data, error, status } = await sb.rpc("app_start", { have: mine?.version ?? null });
+  if (error && !status) return show("login", "Can't reach the server. Check your connection and try again.");
+  if (status === 401 || (!error && !data)) {
+    await sb.auth.signOut({ scope: "local" });
+    keep();
+    return show("login", data === null && !error ? "This account doesn't have access. Ask an admin." : "Please sign in again.");
   }
-  if (!res.ok) {
-    if (res.status === 401 || res.status === 403) await sb.auth.signOut({ scope: "local" });
-    return show("login", res.status === 403 ? "This account doesn't have access. Ask an admin."
-      : res.status === 401 ? "Please sign in again." : "The dashboard couldn't load. Please try again.");
-  }
-  const url = URL.createObjectURL(new Blob([await res.text()], { type: "text/javascript" }));
+  if (error) return show("login", "The dashboard couldn't load. Please try again.");
+  if (data.source) keep(data.version, data.source);
   try {
-    const { default: start } = await import(url);
+    const start = data.source ? await load(data.source) : (await early) ?? (await load(mine.source));
     show("app");
-    start({ root: $("app"), sb });
-  } finally {
-    URL.revokeObjectURL(url);
+    start({ root: $("app"), sb, me: data.me });
+  } catch (e) {
+    keep(); // so that the next try downloads it again
+    show("login", "The dashboard couldn't load. Please try again.");
+    throw e;
   }
 }
 
@@ -84,9 +93,8 @@ async function savePassword() {
   if (error) return void ($("message").textContent = error.code === "same_password" ? "That is your current password. Choose a different one."
     : error.code === "weak_password" ? "That password is too easy to guess. Choose a longer one." : "The password couldn't be saved. Ask for a new reset link and try again.");
   $("password").value = "";
-  const { data } = await sb.auth.getSession();
   setMode("signin");
-  open(data.session);
+  open();
 }
 $("form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -99,14 +107,16 @@ $("form").addEventListener("submit", async (event) => {
   if (error) return show("login", error.status === 400 ? "Wrong email or password." : "Sign-in failed. Please try again.");
   $("password").value = "";
   peek(false);
-  open(data.session);
+  open();
 });
 
 sb.auth.onAuthStateChange((event) => {
-  if (event === "SIGNED_OUT" && !$("app").hidden) location.reload();
+  if (event !== "SIGNED_OUT") return;
+  keep();
+  if (!$("app").hidden) location.reload();
 });
 sb.auth.getSession().then(({ data }) => {
   if (badLink) { setMode("forgot"); return show("login", "That reset link has expired or was already used. Ask for a new one."); }
   if (data.session && link.get("type") === "recovery") { setMode("reset"); return show("login"); }
-  data.session ? open(data.session) : show("login");
+  data.session ? open() : show("login");
 });
