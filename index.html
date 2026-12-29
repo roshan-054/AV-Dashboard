@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://dadmucolstbfrjqeekbj.supabase.co; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Sign in</title>
+<title>Sign in · Paraayan Dashboard</title>
+<meta name="description" content="The private sales dashboard of Paraayan, for its own team only.">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-apple.png">
 <link rel="manifest" href="app.webmanifest">
@@ -20,6 +21,7 @@
 <body>
 <main id="login" hidden>
   <form id="form">
+    <div id="whose"><img src="icon-192.png" alt="" width="40" height="40"><div><b>Paraayan Dashboard</b></div></div>
     <h1 id="title">Sign in</h1>
     <p id="hint"></p>
     <label id="email-row">Email <input id="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required></label>
@@ -30,6 +32,7 @@
     <p id="message" role="alert"></p>
     <button id="submit">Sign in</button>
     <button type="button" id="switch">Forgot password?</button>
+    <p id="about">This page is Paraayan's own sales dashboard. Use only the account your Paraayan admin gave you, never your Google or bank password.</p>
   </form>
 </main>
 <div id="frame" aria-busy="true" aria-label="Loading" hidden>
